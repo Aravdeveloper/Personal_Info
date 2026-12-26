@@ -1,0 +1,37 @@
+{
+  "name": "aravindaswamy-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/fix-export.mjs",
+    "preview": "node scripts/serve.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "resume": "node scripts/build-resume.ts",
+    "og": "node scripts/build-og.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "docx": "^9.21.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9"
+  }
+}
