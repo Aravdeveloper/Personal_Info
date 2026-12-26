@@ -68,7 +68,7 @@ return Triage.ForReview(draft);`,
 ];
 
 const keyRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
-const bootLines = ["> dotnet run", "Building...", "Now listening on: http://localhost:8080", "Application started."];
+const bootLines = ["> dotnet run", "Building...", "Listening on localhost:8080", "Application started."];
 
 /** The idle desktop: portrait window plus a terminal that starts up on its own. */
 function Desktop() {
@@ -81,11 +81,11 @@ function Desktop() {
   }, [shown, still]);
   return (
     <div className="relative h-full bg-[linear-gradient(140deg,#cfc4ff,#bfe3ff_55%,#ffd3c2)]">
-      <figure className="absolute left-[7%] top-[9%] w-[44%] overflow-hidden rounded-xl bg-white shadow-xl shadow-indigo-900/20">
+      <figure className="absolute left-[5%] top-[9%] w-[45%] overflow-hidden rounded-xl bg-white shadow-xl shadow-indigo-900/20">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={asset("/portrait.webp")} width={640} height={640} alt="Portrait of Aravindaswamy Arumugam" fetchPriority="high" className="aspect-square w-full object-cover" />
       </figure>
-      <div aria-hidden className="absolute bottom-[9%] right-[6%] w-[60%] rounded-xl bg-white p-3 font-mono text-[clamp(10px,1vw,13px)] leading-relaxed shadow-xl shadow-indigo-900/20 sm:p-4">
+      <div aria-hidden className="absolute bottom-[9%] right-[4%] w-[60%] sm:w-[44%] rounded-xl bg-white p-3 font-mono text-[clamp(10px,1vw,13px)] leading-relaxed shadow-xl shadow-indigo-900/20 sm:p-4">
         {bootLines.map((l, i) => <p key={l} className={`${i === 0 ? "text-[var(--violet)]" : i === 3 ? "text-ok" : ""} ${still || i < shown ? "" : "invisible"}`}>{l}</p>)}
         <span className="caret !ml-0" />
       </div>
