@@ -68,7 +68,7 @@ return Triage.ForReview(draft);`,
 ];
 
 const keyRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
-const bootLines = ["> dotnet run", "Building...", "Listening on localhost:8080", "Application started."];
+const bootLines = ["> dotnet run", "Building...", "Build succeeded.", "Portfolio is live."];
 
 /** The idle desktop: portrait window plus a terminal that starts up on its own. */
 function Desktop() {
