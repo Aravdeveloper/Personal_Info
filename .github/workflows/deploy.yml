@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -33,5 +34,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
+      # While Settings > Pages > Source is still "Deploy from a branch", GitHub also publishes the
+      # raw repository. Let that run finish first so this deployment is the one that stays live.
+      - name: Wait for branch-based Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            pending=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            echo "Branch-based runs still active: $pending"
+            [ "$pending" = "0" ] && break
+            sleep 10
+          done
+          sleep 10
       - id: deployment
         uses: actions/deploy-pages@v4
